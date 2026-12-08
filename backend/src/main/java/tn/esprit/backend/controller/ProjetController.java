@@ -2,7 +2,8 @@ package tn.esprit.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.backend.entity.Projet;
+import tn.esprit.backend.dto.ProjetDTO;
+import tn.esprit.backend.mapper.ProjetMapper;
 import tn.esprit.backend.service.IProjetService;
 
 import java.util.List;
@@ -16,13 +17,13 @@ public class ProjetController {
     IProjetService projetService;
 
     @PostMapping("/add")
-    public Projet addProjet(@RequestBody Projet projet) {
-        return projetService.addProjet(projet);
+    public ProjetDTO addProjet(@RequestBody ProjetDTO projet) {
+        return ProjetMapper.toDto(projetService.addProjet(ProjetMapper.toEntity(projet)));
     }
 
     @PutMapping("/update")
-    public Projet updateProjet(@RequestBody Projet projet) {
-        return projetService.updateProjet(projet);
+    public ProjetDTO updateProjet(@RequestBody ProjetDTO projet) {
+        return ProjetMapper.toDto(projetService.updateProjet(ProjetMapper.toEntity(projet)));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -31,12 +32,14 @@ public class ProjetController {
     }
 
     @GetMapping("/get/{id}")
-    public Projet getProjetById(@PathVariable Long id) {
-        return projetService.getProjetById(id);
+    public ProjetDTO getProjetById(@PathVariable Long id) {
+        return ProjetMapper.toDto(projetService.getProjetById(id));
     }
 
     @GetMapping("/all")
-    public List<Projet> getAllProjets() {
-        return projetService.getAllProjets();
+    public List<ProjetDTO> getAllProjets() {
+        return projetService.getAllProjets().stream()
+                .map(ProjetMapper::toDto)
+                .toList();
     }
 }

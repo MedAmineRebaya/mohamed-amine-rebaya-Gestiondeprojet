@@ -36,15 +36,21 @@ export class EquipesComponent implements OnInit {
 
   edit(e: Equipe) {
     this.current.set({ ...e });
-    this.selectedEntrepriseId.set(e.entreprise?.id ?? null);
+    this.selectedEntrepriseId.set(e.entrepriseId ?? null);
     this.editMode.set(true);
     this.showForm.set(true);
+  }
+
+  // Le backend ne renvoie que l'id de l'entreprise : on retrouve son nom dans la liste chargee
+  nomEntreprise(id: number | null | undefined): string {
+    if (id == null) return '—';
+    return this.entreprises().find(ent => ent.id === id)?.nom ?? '—';
   }
 
   save() {
     const payload: Equipe = {
       ...this.current(),
-      entreprise: this.selectedEntrepriseId() ? { id: this.selectedEntrepriseId()! } : undefined
+      entrepriseId: this.selectedEntrepriseId()
     };
     const obs = this.editMode()
       ? this.service.update(payload)

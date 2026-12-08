@@ -39,7 +39,7 @@ export class ProjetsDetaillesComponent implements OnInit {
 
   edit(pd: ProjetDetaille) {
     this.current.set({ ...pd });
-    this.selectedProjetId.set(pd.projet?.id ?? null);
+    this.selectedProjetId.set(pd.projetId ?? null);
     this.editMode.set(true);
     this.showForm.set(true);
   }
@@ -47,7 +47,7 @@ export class ProjetsDetaillesComponent implements OnInit {
   save() {
     const payload: ProjetDetaille = {
       ...this.current(),
-      projet: this.selectedProjetId() ? { id: this.selectedProjetId()! } : undefined
+      projetId: this.selectedProjetId()
     };
     const obs = this.editMode()
       ? this.service.update(payload)
